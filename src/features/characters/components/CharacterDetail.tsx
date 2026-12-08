@@ -31,7 +31,7 @@ export function CharacterDetail({
               alt={character.name}
               width={720}
               height={820}
-              priority
+              loading="eager"
             />
           </div>
         </div>

@@ -26,7 +26,6 @@ export type Slide =
       kicker: string;
       title: string;
       copy: string;
-      mediaLabel: string;
       mediaTag: string;
       notes: string;
     }
@@ -67,4 +66,3 @@ export type Slide =
       title: string;
       notes: string;
     };
-

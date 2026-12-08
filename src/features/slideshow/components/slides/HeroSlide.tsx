@@ -92,7 +92,7 @@ export function HeroSlide({ slide, onNext, onOpenVideo }: HeroSlideProps) {
         <div className="hero-art-overlay" aria-hidden="true" />
         <span className="media-tag">{slide.mediaTag}</span>
         <div className="hero-hud-lines" aria-hidden="true" />
-        <div className="media-label media-label-horh" aria-label="Heaven or Hell" />
+        <div className="media-label media-label-horh" aria-hidden="true" />
         <div className="hero-carousel-dots" aria-hidden="true">
           {heroVisuals.map((item, index) => (
             <span

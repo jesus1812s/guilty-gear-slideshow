@@ -28,7 +28,7 @@ export function VideosSlide({ slide, onOpenVideo }: VideosSlideProps) {
             return (
               <button
                 className="video-tile"
-                key={`${kind}-${src}`}
+                key={`${kind}-${src}-${start ?? 0}`}
                 type="button"
                 onClick={() => onOpenVideo({ kind, src, start })}
               >

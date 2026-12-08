@@ -1,6 +1,23 @@
-/* eslint-disable @next/next/no-page-custom-font */
 import type { Metadata } from "next";
+import { Arsenal } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const arsenal = Arsenal({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-arsenal",
+});
+
+const impactStrive = localFont({
+  src: "../public/fonts/impact-strive.otf",
+  weight: "400 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-impact-strive",
+});
 
 export const metadata: Metadata = {
   title: "Guilty Gear Strive Slideshow",
@@ -13,15 +30,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="es"
+      className={`${arsenal.variable} ${impactStrive.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

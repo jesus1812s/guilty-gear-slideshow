@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useRef, useState } from "react";
 
 type SplashSlideProps = {
   title: string;
@@ -9,7 +10,16 @@ const startSoundUrl =
   "/sounds/Guilty%20Gear%20Strive%20-%20Let%20s%20ROCK%20Green%20Screen%201080p_128k.mp3";
 
 export function SplashSlide({ title, onStartPresentation }: SplashSlideProps) {
+  const [started, setStarted] = useState(false);
+  const startedRef = useRef(false);
+
   const startPresentation = () => {
+    if (startedRef.current) {
+      return;
+    }
+
+    startedRef.current = true;
+    setStarted(true);
     const audio = new Audio(startSoundUrl);
     audio.volume = 0.9;
     void audio.play().catch(() => {
@@ -32,6 +42,7 @@ export function SplashSlide({ title, onStartPresentation }: SplashSlideProps) {
       <motion.button
         className="splash-logo-button"
         type="button"
+        disabled={started}
         onClick={startPresentation}
         aria-label="Empezar presentacion"
         initial={{ opacity: 0, scale: 0.92 }}

@@ -7,7 +7,6 @@ export const slides: Slide[] = [
     title: "Guilty Gear Strive",
     copy:
       "Una presentacion web sobre por que Guilty Gear Strive es una de las experiencias mas estilizadas, tecnicas y memorables dentro de los fighting games modernos.",
-    mediaLabel: "Let's Rock",
     mediaTag: "Round 01",
     notes:
       "Abre con energia. Explica que no es una presentacion normal: es una demo web hecha por un programador para hablar de su juego favorito.",
@@ -136,6 +135,6 @@ export const slides: Slide[] = [
     kicker: "Final Round",
     title: "Gracias por ver",
     notes:
-      "Cierre interactivo simple: TIME UP ocupa la pantalla y al click aparece YOU como agradecimiento final.",
+      "Cierre visual con TIME UP en pantalla completa para agradecer y abrir espacio a preguntas.",
   },
 ];

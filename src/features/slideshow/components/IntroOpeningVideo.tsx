@@ -30,7 +30,7 @@ export function IntroOpeningVideo({ onClose }: IntroOpeningVideoProps) {
       {mounted ? (
         <iframe
           className="intro-video-frame"
-          src="https://www.youtube-nocookie.com/embed/Yhr9WpjaDzw?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1"
+          src="https://www.youtube-nocookie.com/embed/Yhr9WpjaDzw?autoplay=1&mute=1&controls=1&playsinline=1&rel=0&modestbranding=1"
           title="Opening de Guilty Gear Strive"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen

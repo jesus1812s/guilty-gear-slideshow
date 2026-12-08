@@ -12,7 +12,11 @@ type MusicPlayerProps = {
 type MusicTrack = "credits" | "main";
 
 type YouTubePlayer = {
+  cuePlaylist?: (options: { list: string; listType: "playlist" }) => void;
+  cueVideoById?: (videoId: string) => void;
   destroy: () => void;
+  loadPlaylist?: (options: { list: string; listType: "playlist" }) => void;
+  loadVideoById?: (videoId: string) => void;
   pauseVideo: () => void;
   playVideo: () => void;
   setVolume: (volume: number) => void;
@@ -41,10 +45,14 @@ declare global {
   }
 }
 
-const musicTracks: Record<
-  MusicTrack,
-  { fallbackUrl: string; playerVars: Record<string, number | string>; videoId: string }
-> = {
+type MusicTrackConfig = {
+  fallbackUrl: string;
+  playerVars: Record<string, number | string>;
+  playlistId?: string;
+  videoId: string;
+};
+
+const musicTracks: Record<MusicTrack, MusicTrackConfig> = {
   credits: {
     fallbackUrl:
       "https://www.youtube-nocookie.com/embed/hWPi-G14QEY?autoplay=1&rel=0",
@@ -67,10 +75,37 @@ const musicTracks: Record<
       playsinline: 1,
       rel: 0,
     },
+    playlistId: "PLpOrzUG88lRS7ilTJYV-tieNtR9PxKKIy",
     videoId: "yYhYueboxuM",
   },
 };
+
 let youtubeApiPromise: Promise<YouTubeApi> | null = null;
+
+function applyTrackToPlayer(
+  player: YouTubePlayer,
+  track: MusicTrack,
+  paused: boolean,
+) {
+  const config = musicTracks[track];
+  player.setVolume(50);
+
+  if (config.playlistId) {
+    const playlist = { list: config.playlistId, listType: "playlist" as const };
+    if (paused) {
+      player.cuePlaylist?.(playlist);
+    } else {
+      player.loadPlaylist?.(playlist);
+    }
+    return;
+  }
+
+  if (paused) {
+    player.cueVideoById?.(config.videoId);
+  } else {
+    player.loadVideoById?.(config.videoId);
+  }
+}
 
 function loadYouTubeApi() {
   if (window.YT?.Player) {
@@ -83,18 +118,33 @@ function loadYouTubeApi() {
 
   youtubeApiPromise = new Promise<YouTubeApi>((resolve, reject) => {
     const existingCallback = window.onYouTubeIframeAPIReady;
+    let settled = false;
+
+    const fail = (error: Error) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeout);
+      youtubeApiPromise = null;
+      window.onYouTubeIframeAPIReady = existingCallback;
+      document.getElementById("youtube-iframe-api")?.remove();
+      reject(error);
+    };
+
     const timeout = window.setTimeout(() => {
-      reject(new Error("YouTube IFrame API timeout"));
+      fail(new Error("YouTube IFrame API timeout"));
     }, 6500);
 
     window.onYouTubeIframeAPIReady = () => {
       window.clearTimeout(timeout);
       existingCallback?.();
 
+      if (settled) return;
+
       if (window.YT?.Player) {
+        settled = true;
         resolve(window.YT);
       } else {
-        reject(new Error("YouTube IFrame API missing Player"));
+        fail(new Error("YouTube IFrame API missing Player"));
       }
     };
 
@@ -107,8 +157,7 @@ function loadYouTubeApi() {
     script.src = "https://www.youtube.com/iframe_api";
     script.async = true;
     script.onerror = () => {
-      window.clearTimeout(timeout);
-      reject(new Error("YouTube IFrame API failed"));
+      fail(new Error("YouTube IFrame API failed"));
     };
     document.head.appendChild(script);
   });
@@ -119,14 +168,13 @@ function loadYouTubeApi() {
 export function MusicPlayer({ isActive, isPaused, track }: MusicPlayerProps) {
   const [expanded, setExpanded] = useState(false);
   const [useFallback, setUseFallback] = useState(false);
+  const activeTrackRef = useRef<MusicTrack>(track);
   const isPausedRef = useRef(isPaused);
+  const isReadyRef = useRef(false);
+  const loadedTrackRef = useRef<MusicTrack | null>(null);
   const playerContainerRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const musicTrack = musicTracks[track];
-
-  useEffect(() => {
-    isPausedRef.current = isPaused;
-  }, [isPaused]);
 
   useEffect(() => {
     if (!isActive || !playerContainerRef.current || useFallback) {
@@ -135,6 +183,11 @@ export function MusicPlayer({ isActive, isPaused, track }: MusicPlayerProps) {
 
     let cancelled = false;
     const container = playerContainerRef.current;
+    const initialTrack = activeTrackRef.current;
+    const initialConfig = musicTracks[initialTrack];
+
+    isReadyRef.current = false;
+    loadedTrackRef.current = initialTrack;
     container.replaceChildren();
     const playerHost = document.createElement("div");
     playerHost.className = "music-player-host";
@@ -149,12 +202,28 @@ export function MusicPlayer({ isActive, isPaused, track }: MusicPlayerProps) {
         playerRef.current = new api.Player(playerHost, {
           height: "100%",
           host: "https://www.youtube-nocookie.com",
-          playerVars: musicTrack.playerVars,
-          videoId: musicTrack.videoId,
+          playerVars: initialConfig.playerVars,
+          videoId: initialConfig.videoId,
           width: "100%",
           events: {
             onReady: (event) => {
+              if (cancelled) {
+                return;
+              }
+
+              isReadyRef.current = true;
               event.target.setVolume(50);
+
+              if (activeTrackRef.current !== initialTrack) {
+                loadedTrackRef.current = activeTrackRef.current;
+                applyTrackToPlayer(
+                  event.target,
+                  activeTrackRef.current,
+                  isPausedRef.current,
+                );
+                return;
+              }
+
               if (isPausedRef.current) {
                 event.target.pauseVideo();
               } else {
@@ -172,21 +241,42 @@ export function MusicPlayer({ isActive, isPaused, track }: MusicPlayerProps) {
 
     return () => {
       cancelled = true;
+      isReadyRef.current = false;
+      loadedTrackRef.current = null;
       playerRef.current?.destroy();
       playerRef.current = null;
       container.replaceChildren();
     };
-  }, [isActive, musicTrack, useFallback]);
+  }, [isActive, useFallback]);
 
   useEffect(() => {
-    if (!isActive || useFallback) {
+    activeTrackRef.current = track;
+
+    if (
+      !isActive ||
+      useFallback ||
+      !isReadyRef.current ||
+      !playerRef.current ||
+      loadedTrackRef.current === track
+    ) {
+      return;
+    }
+
+    loadedTrackRef.current = track;
+    applyTrackToPlayer(playerRef.current, track, isPausedRef.current);
+  }, [isActive, track, useFallback]);
+
+  useEffect(() => {
+    isPausedRef.current = isPaused;
+
+    if (!isActive || useFallback || !isReadyRef.current || !playerRef.current) {
       return;
     }
 
     if (isPaused) {
-      playerRef.current?.pauseVideo();
+      playerRef.current.pauseVideo();
     } else {
-      playerRef.current?.playVideo();
+      playerRef.current.playVideo();
     }
   }, [isActive, isPaused, useFallback]);
 
@@ -210,7 +300,11 @@ export function MusicPlayer({ isActive, isPaused, track }: MusicPlayerProps) {
         <span>BGM</span>
         <span>{expanded ? "Hide" : "Open"}</span>
       </button>
-      <div className="music-player-frame" aria-hidden={!expanded}>
+      <div
+        className="music-player-frame"
+        aria-hidden={!expanded}
+        inert={!expanded}
+      >
         {useFallback ? (
           <iframe
             src={isPaused ? "about:blank" : musicTrack.fallbackUrl}

@@ -1,12 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-display: swap;
-  font-family: "Impact Strive";
-  font-style: normal;
-  font-weight: 400 900;
-  src: url("/fonts/impact-strive.otf") format("opentype");
-}
 
 :root {
   --ink: #f6f1df;
@@ -19,8 +12,8 @@
   --gold: #f4b734;
   --cyan: #57d6ff;
   --shadow: rgba(0, 0, 0, 0.45);
-  --font-display: "Impact Strive", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  --font-subtitle: "Arsenal", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-display: var(--font-impact-strive), Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --font-subtitle: var(--font-arsenal), "Trebuchet MS", "Segoe UI", sans-serif;
 }
 
 * {
@@ -43,7 +36,8 @@ body {
   color: var(--ink);
   font-family: var(--font-subtitle);
   margin: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 body::before {
@@ -1008,7 +1002,7 @@ p {
   z-index: 1;
 }
 
-.tooltip {
+.character-card .tooltip {
   background:
     linear-gradient(90deg, rgba(246, 241, 223, 0.94), rgba(244, 183, 52, 0.9)),
     var(--ink);
@@ -1017,6 +1011,7 @@ p {
   font-size: 0.88rem;
   font-weight: 800;
   left: 12px;
+  margin-top: 0;
   opacity: 0;
   padding: 10px 12px;
   position: absolute;
@@ -1426,6 +1421,21 @@ p {
 .video-frame video {
   border: 0;
   height: 100%;
+  width: 100%;
+}
+
+.video-error {
+  align-items: center;
+  color: var(--ink);
+  display: grid;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  height: 100%;
+  letter-spacing: 0.04em;
+  padding: 24px;
+  place-items: center;
+  text-align: center;
+  text-transform: uppercase;
   width: 100%;
 }
 

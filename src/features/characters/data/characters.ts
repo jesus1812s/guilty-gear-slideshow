@@ -1,10 +1,10 @@
-import type { Character } from "../types";
+import type { Character, CharacterArchetype } from "../types";
 
 type CharacterSeed = {
   slug: string;
   name: string;
   code: string;
-  archetype: string;
+  archetype: CharacterArchetype;
 };
 
 type CharacterCopy = Pick<
@@ -12,7 +12,7 @@ type CharacterCopy = Pick<
   "bio" | "hotTake" | "referenceVideo" | "subtext" | "themeVideo" | "trailerVideo"
 >;
 
-const archetypeStats: Record<string, Record<string, number>> = {
+const archetypeStats: Record<CharacterArchetype, Record<string, number>> = {
   Balance: { Damage: 72, Pressure: 68, Range: 70, Difficulty: 52 },
   Power: { Damage: 92, Pressure: 64, Range: 62, Difficulty: 58 },
   Zoning: { Damage: 66, Pressure: 54, Range: 94, Difficulty: 70 },

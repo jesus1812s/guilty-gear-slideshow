@@ -1,4 +1,7 @@
+"use client";
+
 import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import type { VideoState } from "../types";
 
 type VideoModalProps = {
@@ -7,25 +10,51 @@ type VideoModalProps = {
 };
 
 export function VideoModal({ video, onClose }: VideoModalProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      previouslyFocused?.focus();
+    };
+  }, []);
+
   const youtubeParams = new URLSearchParams({
     autoplay: "1",
     rel: "0",
   });
 
-  if (video.start) {
+  if (video.start !== undefined) {
     youtubeParams.set("start", String(video.start));
   }
+
+  const localVideoSrc = video.kind === "local" ? encodeURI(video.src) : "";
+  const hasLocalError =
+    video.kind === "local" && failedSrc === localVideoSrc;
 
   return (
     <motion.section
       className="video-backdrop"
       role="dialog"
       aria-modal="true"
+      aria-label="Reproductor de video"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
     >
       <button
+        ref={closeButtonRef}
         className="close-video"
         type="button"
         aria-label="Cerrar video"
@@ -46,8 +75,17 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />
+        ) : hasLocalError ? (
+          <div className="video-error" role="alert">
+            No se pudo cargar el video local.
+          </div>
         ) : (
-          <video src={video.src} controls autoPlay />
+          <video
+            src={localVideoSrc}
+            controls
+            autoPlay
+            onError={() => setFailedSrc(localVideoSrc)}
+          />
         )}
       </motion.div>
     </motion.section>

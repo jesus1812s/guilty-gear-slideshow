@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CharacterDetail } from "@/features/characters/components/CharacterDetail";
 import { characters } from "@/features/characters/data/characters";
 import { slides } from "../data/slides";
@@ -18,6 +18,10 @@ import { VideoModal } from "./VideoModal";
 
 type IntroPhase = "opening" | "splash" | "heaven-or-hell" | "deck";
 
+const charactersSlideIndex = slides.findIndex(
+  (item) => item.type === "characters",
+);
+
 export function Deck() {
   const { activeSlide, goToSlide, nextSlide, previousSlide } =
     useSlideNavigation(slides.length);
@@ -26,6 +30,7 @@ export function Deck() {
   const [notesOpen, setNotesOpen] = useState(false);
   const [selectedCharacter, setSelectedCharacter] = useState<string | null>(null);
   const [video, setVideo] = useState<VideoState | null>(null);
+  const musicTimeoutRef = useRef<number | null>(null);
 
   const slide = slides[activeSlide];
   const character = useMemo(
@@ -33,10 +38,16 @@ export function Deck() {
     [selectedCharacter],
   );
 
-  const closeCharacter = () => {
+  const closeCharacter = useCallback(() => {
     setSelectedCharacter(null);
-    goToSlide(3);
-  };
+    if (charactersSlideIndex !== -1) {
+      goToSlide(charactersSlideIndex);
+    }
+  }, [goToSlide]);
+
+  const handleTransitionComplete = useCallback(() => {
+    setIntroPhase("deck");
+  }, []);
 
   const goToDeckSlide = (nextIndex: number) => {
     setIntroPhase("deck");
@@ -46,11 +57,25 @@ export function Deck() {
 
   const startPresentation = () => {
     setIntroPhase("heaven-or-hell");
-    window.setTimeout(() => setMusicStarted(true), 2000);
+    if (musicTimeoutRef.current !== null) {
+      window.clearTimeout(musicTimeoutRef.current);
+    }
+    musicTimeoutRef.current = window.setTimeout(() => {
+      setMusicStarted(true);
+      musicTimeoutRef.current = null;
+    }, 2000);
     setSelectedCharacter(null);
     setNotesOpen(false);
     goToSlide(0);
   };
+
+  useEffect(() => {
+    return () => {
+      if (musicTimeoutRef.current !== null) {
+        window.clearTimeout(musicTimeoutRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -68,15 +93,36 @@ export function Deck() {
         return;
       }
 
-      if (event.key === "ArrowRight" || event.key === " ") {
+      if (character) {
+        if (event.key === "Escape") {
+          closeCharacter();
+        }
+        return;
+      }
+
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      const isEditable =
+        target !== null &&
+        (target.isContentEditable ||
+          target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT");
+
+      if (isEditable) {
+        return;
+      }
+
+      const isInteractive =
+        target !== null &&
+        target.closest("button, a, [role='button']") !== null;
+
+      if (event.key === "ArrowRight" || (event.key === " " && !isInteractive)) {
         event.preventDefault();
-        setSelectedCharacter(null);
         nextSlide();
       }
 
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        setSelectedCharacter(null);
         previousSlide();
       }
 
@@ -87,10 +133,18 @@ export function Deck() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [introPhase, nextSlide, previousSlide, video]);
+  }, [character, closeCharacter, introPhase, nextSlide, previousSlide, video]);
 
   return (
-    <main className="deck" aria-live="polite">
+    <main className="deck">
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {introPhase === "deck"
+          ? character
+            ? `Ficha de personaje: ${character.name}`
+            : `Slide ${activeSlide + 1} de ${slides.length}: ${slide.title}`
+          : ""}
+      </div>
+
       {introPhase === "deck" ? (
         <>
           <header className="topbar">
@@ -138,7 +192,7 @@ export function Deck() {
         ) : introPhase === "heaven-or-hell" ? (
           <HeavenOrHellTransition
             key="heaven-or-hell"
-            onComplete={() => setIntroPhase("deck")}
+            onComplete={handleTransitionComplete}
           />
         ) : character ? (
           <motion.div

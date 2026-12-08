@@ -32,7 +32,7 @@ export function CharacterCard({ character, onClick }: CharacterCardProps) {
       </span>
       <strong>{character.name}</strong>
       <span>{character.archetype}</span>
-      <div className="tooltip">{character.short}</div>
+      <span className="tooltip">{character.short}</span>
     </motion.button>
   );
 }

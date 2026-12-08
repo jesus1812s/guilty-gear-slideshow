@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 type HeavenOrHellTransitionProps = {
   onComplete: () => void;
@@ -11,11 +11,19 @@ export function HeavenOrHellTransition({
   onComplete,
 }: HeavenOrHellTransitionProps) {
   const reduceMotion = useReducedMotion();
+  const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
-    const timeout = window.setTimeout(onComplete, reduceMotion ? 760 : 2850);
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(
+      () => onCompleteRef.current(),
+      reduceMotion ? 760 : 2850,
+    );
     return () => window.clearTimeout(timeout);
-  }, [onComplete, reduceMotion]);
+  }, [reduceMotion]);
 
   return (
     <motion.section
