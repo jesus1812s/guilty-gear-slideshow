@@ -1,7 +1,9 @@
 import { useCallback, useState } from "react";
 
-export function useSlideNavigation(slideCount: number) {
-  const [activeSlide, setActiveSlide] = useState(0);
+export function useSlideNavigation(slideCount: number, initialSlide = 0) {
+  const [activeSlide, setActiveSlide] = useState(() =>
+    Math.max(0, Math.min(slideCount - 1, initialSlide)),
+  );
 
   const goToSlide = useCallback(
     (nextSlide: number) => {

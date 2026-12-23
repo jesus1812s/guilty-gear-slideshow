@@ -197,7 +197,6 @@ const characterCopy: Record<string, CharacterCopy> = {
     bio:
       "Oficial de la unidad especial que protege al presidente de Estados Unidos. Cuida sus palabras, pero su actitud la hace sonar ruda e irreverente. En el fondo tiene buenas intenciones y es especialmente amable con ninos y animales. En combate permite que su espiritu lobo Rei la posea, sorprendiendo con velocidad inhumana.",
     hotTake: "Agente secreto superpoderosa",
-    referenceVideo: yt("9iHinojDtJI"),
     subtext: "Rushdown ofensivo al maximo.",
     themeVideo: yt("2rcEsHXCW1Q"),
     trailerVideo: yt("9iHinojDtJI"),

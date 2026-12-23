@@ -107,6 +107,16 @@ function applyTrackToPlayer(
   }
 }
 
+export function preloadYouTubeApi() {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  void loadYouTubeApi().catch(() => {
+    // Fallback iframe is handled when MusicPlayer activates.
+  });
+}
+
 function loadYouTubeApi() {
   if (window.YT?.Player) {
     return Promise.resolve(window.YT);

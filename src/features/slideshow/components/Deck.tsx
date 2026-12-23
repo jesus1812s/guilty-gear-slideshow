@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CharacterDetail } from "@/features/characters/components/CharacterDetail";
 import { characters } from "@/features/characters/data/characters";
@@ -9,7 +9,7 @@ import { useSlideNavigation } from "../hooks/useSlideNavigation";
 import type { VideoState } from "../types";
 import { HeavenOrHellTransition } from "./HeavenOrHellTransition";
 import { IntroOpeningVideo } from "./IntroOpeningVideo";
-import { MusicPlayer } from "./MusicPlayer";
+import { MusicPlayer, preloadYouTubeApi } from "./MusicPlayer";
 import { ProgressBar } from "./ProgressBar";
 import { SlideControls } from "./SlideControls";
 import { SlideView } from "./SlideView";
@@ -18,17 +18,32 @@ import { VideoModal } from "./VideoModal";
 
 type IntroPhase = "opening" | "splash" | "heaven-or-hell" | "deck";
 
+type DeckProps = {
+  initialSlide?: number;
+  initialCharacter?: string | null;
+  skipIntro?: boolean;
+};
+
 const charactersSlideIndex = slides.findIndex(
   (item) => item.type === "characters",
 );
 
-export function Deck() {
+export function Deck({
+  initialSlide = 0,
+  initialCharacter = null,
+  skipIntro = false,
+}: DeckProps) {
+  const reduceMotion = useReducedMotion();
   const { activeSlide, goToSlide, nextSlide, previousSlide } =
-    useSlideNavigation(slides.length);
-  const [introPhase, setIntroPhase] = useState<IntroPhase>("opening");
-  const [musicStarted, setMusicStarted] = useState(false);
+    useSlideNavigation(slides.length, initialSlide);
+  const [introPhase, setIntroPhase] = useState<IntroPhase>(
+    skipIntro ? "deck" : "opening",
+  );
+  const [musicStarted, setMusicStarted] = useState(skipIntro);
   const [notesOpen, setNotesOpen] = useState(false);
-  const [selectedCharacter, setSelectedCharacter] = useState<string | null>(null);
+  const [selectedCharacter, setSelectedCharacter] = useState<string | null>(
+    initialCharacter,
+  );
   const [video, setVideo] = useState<VideoState | null>(null);
   const musicTimeoutRef = useRef<number | null>(null);
 
@@ -38,6 +53,11 @@ export function Deck() {
     [selectedCharacter],
   );
 
+  const openCharacter = useCallback((slug: string) => {
+    setNotesOpen(false);
+    setSelectedCharacter(slug);
+  }, []);
+
   const closeCharacter = useCallback(() => {
     setSelectedCharacter(null);
     if (charactersSlideIndex !== -1) {
@@ -46,28 +66,62 @@ export function Deck() {
   }, [goToSlide]);
 
   const handleTransitionComplete = useCallback(() => {
+    if (musicTimeoutRef.current !== null) {
+      window.clearTimeout(musicTimeoutRef.current);
+      musicTimeoutRef.current = null;
+    }
+    setMusicStarted(true);
     setIntroPhase("deck");
   }, []);
 
-  const goToDeckSlide = (nextIndex: number) => {
-    setIntroPhase("deck");
-    setSelectedCharacter(null);
-    goToSlide(nextIndex);
-  };
+  const goToDeckSlide = useCallback(
+    (nextIndex: number) => {
+      setIntroPhase("deck");
+      setSelectedCharacter(null);
+      goToSlide(nextIndex);
+    },
+    [goToSlide],
+  );
 
-  const startPresentation = () => {
+  const startPresentation = useCallback(() => {
     setIntroPhase("heaven-or-hell");
     if (musicTimeoutRef.current !== null) {
       window.clearTimeout(musicTimeoutRef.current);
     }
-    musicTimeoutRef.current = window.setTimeout(() => {
-      setMusicStarted(true);
-      musicTimeoutRef.current = null;
-    }, 2000);
+    musicTimeoutRef.current = window.setTimeout(
+      () => {
+        setMusicStarted(true);
+        musicTimeoutRef.current = null;
+      },
+      reduceMotion ? 500 : 2000,
+    );
     setSelectedCharacter(null);
     setNotesOpen(false);
     goToSlide(0);
-  };
+  }, [goToSlide, reduceMotion]);
+
+  useEffect(() => {
+    if (introPhase === "splash") {
+      preloadYouTubeApi();
+    }
+  }, [introPhase]);
+
+  useEffect(() => {
+    if (introPhase !== "deck") {
+      return;
+    }
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("slide", String(activeSlide + 1));
+
+    if (selectedCharacter) {
+      url.searchParams.set("char", selectedCharacter);
+    } else {
+      url.searchParams.delete("char");
+    }
+
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }, [activeSlide, introPhase, selectedCharacter]);
 
   useEffect(() => {
     return () => {
@@ -81,6 +135,13 @@ export function Deck() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (introPhase === "opening") {
         if (event.key === "Escape") setIntroPhase("splash");
+        return;
+      }
+
+      if (introPhase === "heaven-or-hell") {
+        if (event.key === "Escape") {
+          handleTransitionComplete();
+        }
         return;
       }
 
@@ -133,7 +194,15 @@ export function Deck() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [character, closeCharacter, introPhase, nextSlide, previousSlide, video]);
+  }, [
+    character,
+    closeCharacter,
+    handleTransitionComplete,
+    introPhase,
+    nextSlide,
+    previousSlide,
+    video,
+  ]);
 
   return (
     <main className="deck">
@@ -159,6 +228,9 @@ export function Deck() {
             </button>
 
             <SlideControls
+              activeSlide={activeSlide}
+              slideCount={slides.length}
+              notesOpen={notesOpen}
               onPrevious={() => goToDeckSlide(activeSlide - 1)}
               onNext={() => goToDeckSlide(activeSlide + 1)}
               onToggleNotes={() => setNotesOpen((current) => !current)}
@@ -184,7 +256,7 @@ export function Deck() {
             <SlideView
               slide={slide}
               onNext={startPresentation}
-              onOpenCharacter={setSelectedCharacter}
+              onOpenCharacter={openCharacter}
               onOpenVideo={setVideo}
               mode="splash"
             />
@@ -220,7 +292,7 @@ export function Deck() {
             <SlideView
               slide={slide}
               onNext={() => goToDeckSlide(activeSlide + 1)}
-              onOpenCharacter={setSelectedCharacter}
+              onOpenCharacter={openCharacter}
               onOpenVideo={setVideo}
             />
           </motion.section>

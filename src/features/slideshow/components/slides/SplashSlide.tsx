@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type SplashSlideProps = {
   title: string;
@@ -13,7 +13,7 @@ export function SplashSlide({ title, onStartPresentation }: SplashSlideProps) {
   const [started, setStarted] = useState(false);
   const startedRef = useRef(false);
 
-  const startPresentation = () => {
+  const startPresentation = useCallback(() => {
     if (startedRef.current) {
       return;
     }
@@ -26,7 +26,21 @@ export function SplashSlide({ title, onStartPresentation }: SplashSlideProps) {
       // Presentation still starts if browser blocks audio playback.
     });
     onStartPresentation();
-  };
+  }, [onStartPresentation]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Enter" && event.key !== " ") {
+        return;
+      }
+
+      event.preventDefault();
+      startPresentation();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [startPresentation]);
 
   return (
     <article className="splash-slide">
@@ -59,7 +73,7 @@ export function SplashSlide({ title, onStartPresentation }: SplashSlideProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28, delay: 0.38 }}
       >
-        Click para iniciar la presentacion
+        Click o presiona Enter para iniciar
       </motion.p>
     </article>
   );

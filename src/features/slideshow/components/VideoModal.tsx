@@ -10,6 +10,7 @@ type VideoModalProps = {
 };
 
 export function VideoModal({ video, onClose }: VideoModalProps) {
+  const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
@@ -20,7 +21,41 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
         : null;
     closeButtonRef.current?.focus();
 
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || !dialogRef.current) {
+        return;
+      }
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, video[controls], [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (active === first || !dialogRef.current.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialogRef.current.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+
     return () => {
+      window.removeEventListener("keydown", onKeyDown);
       previouslyFocused?.focus();
     };
   }, []);
@@ -40,6 +75,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
 
   return (
     <motion.section
+      ref={dialogRef}
       className="video-backdrop"
       role="dialog"
       aria-modal="true"
