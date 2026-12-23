@@ -128,13 +128,14 @@ Los videos de YouTube usados en la presentacion pertenecen a sus respectivos can
 - `gszFxXFnyBU`
 - `tf4weV4Q-3w`
 - `oA4G0dEDxmc`
+- `tWcaQ3gCbUU`
 
 ### Personajes
 
 Las bios, temas, trailers y videos extra de personajes viven en:
 
 - `src/features/characters/data/characters.ts`
-- `public/CHAR BIOS.txt`
+- `docs/CHAR-BIOS.txt`
 
 Algunos videos extra locales usados:
 
