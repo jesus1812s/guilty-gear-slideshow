@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import type { Slide, VideoState } from "../../types";
 
 type VideosSlideProps = {
@@ -33,11 +33,12 @@ export function VideosSlide({ slide, onOpenVideo }: VideosSlideProps) {
                 onClick={() => onOpenVideo({ kind, src, start })}
               >
                 {thumbnailSrc ? (
-                  <img
+                  <Image
                     className="video-thumbnail"
                     src={thumbnailSrc}
                     alt=""
-                    loading="lazy"
+                    fill
+                    sizes="(max-width: 900px) 100vw, (max-width: 1180px) 50vw, 33vw"
                   />
                 ) : (
                   <span className="video-thumbnail video-thumbnail-fallback" />

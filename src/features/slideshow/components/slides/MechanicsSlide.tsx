@@ -44,7 +44,6 @@ export function MechanicsSlide({ slide, onOpenVideo }: MechanicsSlideProps) {
                   type="button"
                   aria-label={`Reproducir video: ${name}`}
                   onClick={() => onOpenVideo(video)}
-                  whileHover={{ y: -6 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 220, damping: 18 }}
                 >
@@ -54,14 +53,9 @@ export function MechanicsSlide({ slide, onOpenVideo }: MechanicsSlideProps) {
             }
 
             return (
-              <motion.div
-                className="mechanic-card impact-card"
-                key={name}
-                whileHover={{ y: -6 }}
-                transition={{ type: "spring", stiffness: 220, damping: 18 }}
-              >
+              <div className="mechanic-card impact-card" key={name}>
                 {content}
-              </motion.div>
+              </div>
             );
           })}
         </div>

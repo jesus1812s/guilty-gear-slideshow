@@ -45,7 +45,6 @@ export function TopicsSlide({ slide, onOpenVideo }: TopicsSlideProps) {
                   type="button"
                   aria-label={`Reproducir video: ${title}`}
                   onClick={() => onOpenVideo(video)}
-                  whileHover={{ y: -6 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 220, damping: 18 }}
                 >
@@ -55,14 +54,9 @@ export function TopicsSlide({ slide, onOpenVideo }: TopicsSlideProps) {
             }
 
             return (
-              <motion.div
-                className="topic-card impact-card"
-                key={title}
-                whileHover={{ y: -6 }}
-                transition={{ type: "spring", stiffness: 220, damping: 18 }}
-              >
+              <div className="topic-card impact-card" key={title}>
                 {content}
-              </motion.div>
+              </div>
             );
           })}
         </div>
