@@ -81,6 +81,13 @@ const seeds: CharacterSeed[] = [
   { archetype: "Balance", code: "UNIKA", name: "Unika", slug: "unika" },
   { archetype: "Balance", code: "LUCY", name: "Lucy", slug: "lucy" },
   { archetype: "Rushdown", code: "JAM", name: "Jam", slug: "jam" },
+  { archetype: "Unique", code: "ROBO-KY", name: "Robo-Ky", slug: "robo-ky" },
+  {
+    archetype: "Balance",
+    code: "RAGNA",
+    name: "Ragna the Bloodedge",
+    slug: "ragna-the-bloodedge",
+  },
 ];
 
 const yt = (src: string) => ({ kind: "youtube" as const, src });
@@ -312,6 +319,14 @@ const characterCopy: Record<string, CharacterCopy> = {
     themeVideo: yt("LcYNqLwkM8I"),
     trailerVideo: yt("mZJSCtsnhm0"),
   },
+  "ragna-the-bloodedge": {
+    bio:
+      "Clasificado como rebelde de clase SS por la Novus Orbis Librarium, es conocido como el Grim Reaper y carga con la recompensa mas alta de toda la historia. El poder incomparable del Azure Grimoire reside en su brazo derecho. Aunque es impulsivo, descuidado y suele confiar en la fuerza bruta antes que en planes elaborados, en el fondo no es un mal tipo. Tras descubrir que era la causa de los ciclos infinitos de su mundo, eligio borrar su propia existencia para abrir un nuevo camino de posibilidades; deberia haber desaparecido, pero al volver en si se encontro en un lugar desconocido.",
+    hotTake: "Grim Reaper devoraalmas de la rebelion",
+    subtext: "Te mostrare el poder del Azure...!",
+    themeVideo: yt("hHy6rPXAurM"),
+    trailerVideo: yt("kOeA394rbU0"),
+  },
   "ramlethal-valentine": {
     bio:
       "Una Valentine, forma de vida creada a imagen de la humanidad. Siguiendo ordenes implantadas por su madre, declaro la guerra contra los humanos. Sin embargo, al interactuar con Sol y los demas, conocio las emociones y termino convirtiendose en aliada de la humanidad.",
@@ -320,6 +335,14 @@ const characterCopy: Record<string, CharacterCopy> = {
     subtext: "Portadora de dos espadas gigantes.",
     themeVideo: yt("a_BwHtr-87U"),
     trailerVideo: yt("pupxo_nEiuI"),
+  },
+  "robo-ky": {
+    bio:
+      "Arma humanoide desarrollada en un laboratorio de la Post-War Administration Bureau y modelada a imagen de Ky Kiske. Aunque sea un robot, es todo un galan; la fuente de su poder proviene de un poderoso escarabajo en su interior conocido como el Hercules Engine. Tras perder su preciado chasis en la batalla contra Bedman, trabajo ayudando en la panaderia de Venom para pagar sus reparaciones. Al fin logro ahorrar lo suficiente para conseguir un nuevo cuerpo (aunque alquilado); con su traje genial y actitud entusiasta, apenas recuerda al Ky original y ahora persigue el sueno que siempre guardo.",
+    hotTake: "Arsenal corporal de doble arma",
+    subtext: 'Power: ON, print("Hello, Ladies! ♥")',
+    themeVideo: yt("xFuGoskBYyU"),
+    trailerVideo: yt("NdGQ7YGBHOw"),
   },
   "sin-kiske": {
     bio:

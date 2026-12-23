@@ -72,7 +72,7 @@ export const slides: Slide[] = [
   {
     type: "characters",
     kicker: "Roster",
-    title: "33 personajes jugables",
+    title: "35 personajes jugables",
     copy:
       "Cada personaje tiene una identidad propia: se ve distinto, se mueve distinto y te obliga a pensar la pelea de otra manera. El roster es una vitrina de personalidades extremas, estilos de combate y fantasia visual.",
     notes:

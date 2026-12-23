@@ -13,7 +13,7 @@ El proyecto esta pensado para mostrarse en vivo a amigos que no conocen el juego
   - Hero visual de Guilty Gear Strive.
   - Que es Strive.
   - Por que jugarlo se siente tan bien.
-  - Roster con 33 personajes jugables.
+  - Roster con 35 personajes jugables.
   - Momentos para mostrar.
   - Cierre personal.
   - Final `TIME UP`.
