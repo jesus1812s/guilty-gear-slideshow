@@ -1,0 +1,169 @@
+@media (max-width: 900px) {
+  body {
+    overflow: auto;
+  }
+
+  .intro-video,
+  .horh-transition {
+    position: fixed;
+  }
+
+  .intro-video-frame {
+    height: 100vh;
+    min-height: 100vh;
+    min-width: 177.78vh;
+    width: auto;
+  }
+
+  .intro-skip-button {
+    bottom: 18px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) skewX(-10deg);
+    white-space: nowrap;
+  }
+
+  .splash-slide {
+    padding: 24px;
+  }
+
+  .splash-kicker {
+    font-size: clamp(1.25rem, 7vw, 2.4rem);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .splash-logo-button {
+    max-width: 94vw;
+    width: 94vw;
+  }
+
+  .lets-rock-stage {
+    min-height: min(560px, 72vh);
+    width: 96vw;
+  }
+
+  .lets-rock-lets {
+    margin-bottom: -22px;
+    width: 74vw;
+  }
+
+  .lets-rock-rock {
+    margin-top: -12px;
+    width: 96vw;
+  }
+
+  .lets-rock-eff {
+    width: 110vw;
+  }
+
+  .slide,
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .slide-shell {
+    padding: 104px 22px 48px;
+  }
+
+  .slide.full h2 {
+    white-space: normal;
+  }
+
+  .topic-grid,
+  .character-grid,
+  .mechanic-grid,
+  .video-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .character-grid,
+  .video-strip {
+    margin-top: 20px;
+    max-height: 56vh;
+  }
+
+  .video-tile {
+    padding: 14px;
+  }
+
+  .media-panel {
+    min-height: 300px;
+  }
+
+  .media-label {
+    left: 50%;
+    top: 50%;
+    width: min(84vw, 520px);
+  }
+
+  .roster-search-wrap {
+    width: 100%;
+  }
+
+  .roster-search {
+    flex: 1;
+    width: 100%;
+  }
+
+  .speaker-notes {
+    left: 0;
+    max-width: none;
+  }
+
+  .music-player {
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .music-toggle {
+    min-height: 42px;
+    padding: 0 12px;
+  }
+
+  .music-player.is-expanded .music-player-frame {
+    height: 220px;
+    width: min(380px, 92vw);
+  }
+
+  .credits-slide {
+    min-height: calc(100vh - 152px);
+  }
+
+  .timeup-stage {
+    height: calc(100vh - 152px);
+    margin-top: 0;
+    width: 100%;
+  }
+
+  .detail-portrait-shell {
+    position: relative;
+    top: auto;
+  }
+
+  .detail-portrait {
+    min-height: 320px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .video-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .horh-raster,
+  .splash-slide::after {
+    opacity: 0.18;
+  }
+}

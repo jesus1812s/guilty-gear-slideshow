@@ -1,0 +1,53 @@
+@keyframes impact-card-shake {
+  0% {
+    transform: translate(0, -6px) scale(1.01);
+  }
+  35% {
+    transform: translate(-4px, -8px) scale(1.03);
+  }
+  70% {
+    transform: translate(5px, -5px) scale(1.02);
+  }
+  100% {
+    transform: translate(0, -6px) scale(1.01);
+  }
+}
+
+@keyframes action-impact-shake {
+  0% {
+    transform: skewX(-10deg) translate(0, 0) scale(1);
+  }
+  35% {
+    transform: skewX(-10deg) translate(-3px, -2px) scale(1.03);
+  }
+  70% {
+    transform: skewX(-10deg) translate(4px, 1px) scale(1.02);
+  }
+  100% {
+    transform: skewX(-10deg) translate(0, 0) scale(1);
+  }
+}
+
+@keyframes impact-slash {
+  0% {
+    opacity: 0;
+    transform: translateX(-42%) skewX(-16deg);
+  }
+  24% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(42%) skewX(-16deg);
+  }
+}
+
+@keyframes impact-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.92;
+  }
+}

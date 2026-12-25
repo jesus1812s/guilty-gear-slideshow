@@ -3,6 +3,7 @@ import { Deck } from "@/features/slideshow/components/Deck";
 import { slides } from "@/features/slideshow/data/slides";
 
 type SearchParams = Promise<{
+  lang?: string | string[];
   char?: string | string[];
   slide?: string | string[];
 }>;
@@ -21,10 +22,13 @@ export default async function Home({
   const slideParam = firstParam(params.slide);
 
   const matchedCharacter = charParam
-    ? characters.find((item) => item.slug === charParam)?.slug ?? null
+    ? (characters.find((item) => item.slug === charParam)?.slug ?? null)
     : null;
 
-  const parsedSlide = slideParam ? Number.parseInt(slideParam, 10) : Number.NaN;
+  const parsedSlide =
+    slideParam && /^[1-9]\d*$/.test(slideParam)
+      ? Number(slideParam)
+      : Number.NaN;
   const hasValidSlide =
     Number.isInteger(parsedSlide) &&
     parsedSlide >= 1 &&
@@ -34,16 +38,18 @@ export default async function Home({
     (item) => item.type === "characters",
   );
 
-  const initialSlide = hasValidSlide
-    ? parsedSlide - 1
-    : matchedCharacter && charactersSlideIndex !== -1
+  const initialSlide =
+    matchedCharacter && charactersSlideIndex !== -1
       ? charactersSlideIndex
-      : 0;
+      : hasValidSlide
+        ? parsedSlide - 1
+        : 0;
 
   const skipIntro = Boolean(matchedCharacter || hasValidSlide);
 
   return (
     <Deck
+      initialEnglish={firstParam(params.lang) === "en"}
       initialSlide={initialSlide}
       initialCharacter={matchedCharacter}
       skipIntro={skipIntro}

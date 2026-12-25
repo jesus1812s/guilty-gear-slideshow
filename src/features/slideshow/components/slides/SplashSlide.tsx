@@ -1,3 +1,4 @@
+import { useEnglish } from "../../locale";
 import { motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -10,6 +11,7 @@ const startSoundUrl =
   "/sounds/Guilty%20Gear%20Strive%20-%20Let%20s%20ROCK%20Green%20Screen%201080p_128k.mp3";
 
 export function SplashSlide({ title, onStartPresentation }: SplashSlideProps) {
+  const en = useEnglish();
   const [started, setStarted] = useState(false);
   const startedRef = useRef(false);
 
@@ -58,7 +60,7 @@ export function SplashSlide({ title, onStartPresentation }: SplashSlideProps) {
         type="button"
         disabled={started}
         onClick={startPresentation}
-        aria-label="Empezar presentacion"
+        aria-label={en ? "Start presentation" : "Empezar presentación"}
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         whileHover={{ scale: 1.025 }}
@@ -73,7 +75,9 @@ export function SplashSlide({ title, onStartPresentation }: SplashSlideProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28, delay: 0.38 }}
       >
-        Click o presiona Enter para iniciar
+        {en
+          ? "Click or press Enter to start"
+          : "Haz clic o presiona Enter para empezar"}
       </motion.p>
     </article>
   );

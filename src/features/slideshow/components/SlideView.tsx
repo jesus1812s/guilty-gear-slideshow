@@ -24,10 +24,7 @@ export function SlideView({
 }: SlideViewProps) {
   if (mode === "splash") {
     return (
-      <SplashSlide
-        title="Guilty Gear Strive"
-        onStartPresentation={onNext}
-      />
+      <SplashSlide title="Guilty Gear Strive" onStartPresentation={onNext} />
     );
   }
 

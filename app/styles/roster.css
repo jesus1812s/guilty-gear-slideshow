@@ -1,0 +1,103 @@
+.roster-browser {
+  margin-top: 22px;
+}
+
+.roster-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  justify-content: space-between;
+}
+
+.roster-search-wrap {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.roster-search {
+  background: rgba(23, 18, 15, 0.9);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+  min-height: 40px;
+  padding: 0 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+  width: min(280px, 65vw);
+}
+
+.roster-search::placeholder {
+  color: var(--muted);
+}
+
+.roster-search:focus {
+  border-color: var(--gold);
+  box-shadow: 4px 4px 0 rgba(225, 25, 34, 0.45);
+  outline: none;
+}
+
+.roster-count {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.roster-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.roster-filter-chip {
+  background: rgba(23, 18, 15, 0.82);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  min-height: 34px;
+  padding: 0 12px;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.roster-filter-chip span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+.roster-filter-chip:hover {
+  border-color: rgba(244, 183, 52, 0.72);
+  color: var(--ink);
+}
+
+.roster-filter-chip.is-active {
+  background: #bd161e;
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.roster-empty {
+  background: rgba(23, 18, 15, 0.72);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  margin-top: 18px;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.character-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 18px;
+  max-height: min(52vh, 560px);
+  overflow: auto;
+  padding-right: 6px;
+}
