@@ -1,0 +1,41 @@
+.credits-slide {
+  align-items: center;
+  background: transparent;
+  display: grid;
+  inset: 0;
+  justify-items: center;
+  min-height: calc(100vh - 166px);
+  overflow: hidden;
+  position: relative;
+}
+
+.timeup-stage {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  height: calc(100vh - 166px);
+  margin-top: 0;
+  max-width: none;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+.timeup-eff,
+.timeup-frame {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  inset: 0;
+  position: absolute;
+}
+
+.timeup-eff {
+  background-image: url("/Strive_HUD/Battle_Xrd3_tex(HUD)/TXT_TIMEUP_EFF.png");
+  filter: drop-shadow(0 0 28px rgba(244, 183, 52, 0.58));
+  mix-blend-mode: screen;
+}
+
+.timeup-frame {
+  filter: drop-shadow(12px 10px 0 rgba(225, 25, 34, 0.62)) drop-shadow(0 0 24px rgba(246, 241, 223, 0.24));
+}

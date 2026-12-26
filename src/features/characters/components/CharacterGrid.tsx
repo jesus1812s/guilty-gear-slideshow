@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { characters } from "../data/characters";
+import { useMemo } from "react";
+import { useRoster } from "../roster";
+import { useEnglish } from "../../slideshow/locale";
 import type { CharacterArchetype } from "../types";
 import { CharacterCard } from "./CharacterCard";
 
@@ -11,22 +12,20 @@ type CharacterGridProps = {
 
 type ArchetypeFilter = "Todos" | CharacterArchetype;
 
-const archetypeFilters: ArchetypeFilter[] = [
-  "Todos",
-  "Balance",
-  "Power",
-  "Zoning",
-  "Rushdown",
-  "Unique",
-  "One Shot",
-  "Shooting",
-];
-
 export function CharacterGrid({ onOpenCharacter }: CharacterGridProps) {
-  const [query, setQuery] = useState("");
-  const [activeArchetype, setActiveArchetype] =
-    useState<ArchetypeFilter>("Todos");
-
+  const en = useEnglish();
+  const {
+    query,
+    setQuery,
+    activeArchetype,
+    setActiveArchetype,
+    lastSlug,
+    characters,
+  } = useRoster();
+  const archetypeFilters: ArchetypeFilter[] = [
+    "Todos",
+    ...new Set(characters.map((c) => c.archetype)),
+  ];
   const filteredCharacters = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
@@ -48,14 +47,14 @@ export function CharacterGrid({ onOpenCharacter }: CharacterGridProps) {
         character.archetype.toLowerCase().includes(normalizedQuery)
       );
     });
-  }, [activeArchetype, query]);
+  }, [activeArchetype, query, characters]);
 
   return (
     <div className="roster-browser">
       <div className="roster-toolbar">
         <div className="roster-search-wrap">
           <label className="sr-only" htmlFor="roster-search">
-            Buscar personaje
+            {en ? "Search characters" : "Buscar personaje"}
           </label>
           <input
             id="roster-search"
@@ -63,7 +62,7 @@ export function CharacterGrid({ onOpenCharacter }: CharacterGridProps) {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Buscar personaje..."
+            placeholder={en ? "Search characters…" : "Buscar personaje…"}
           />
           <span className="roster-count" aria-live="polite">
             {filteredCharacters.length} / {characters.length}
@@ -73,7 +72,7 @@ export function CharacterGrid({ onOpenCharacter }: CharacterGridProps) {
         <div
           className="roster-filters"
           role="group"
-          aria-label="Filtrar por arquetipo"
+          aria-label={en ? "Filter by archetype" : "Filtrar por arquetipo"}
         >
           {archetypeFilters.map((archetype) => (
             <button
@@ -85,7 +84,7 @@ export function CharacterGrid({ onOpenCharacter }: CharacterGridProps) {
               aria-pressed={activeArchetype === archetype}
               onClick={() => setActiveArchetype(archetype)}
             >
-              <span>{archetype}</span>
+              <span>{archetype === "Todos" && en ? "All" : archetype}</span>
             </button>
           ))}
         </div>
@@ -95,6 +94,7 @@ export function CharacterGrid({ onOpenCharacter }: CharacterGridProps) {
         <div className="character-grid">
           {filteredCharacters.map((character) => (
             <CharacterCard
+              autoFocus={lastSlug === character.slug}
               character={character}
               key={character.slug}
               onClick={() => onOpenCharacter(character.slug)}
@@ -103,7 +103,9 @@ export function CharacterGrid({ onOpenCharacter }: CharacterGridProps) {
         </div>
       ) : (
         <div className="roster-empty" role="status">
-          No hay personajes que coincidan con &quot;{query.trim()}&quot;.
+          {en
+            ? "No matching characters."
+            : "No hay personajes que coincidan con los filtros."}
         </div>
       )}
     </div>

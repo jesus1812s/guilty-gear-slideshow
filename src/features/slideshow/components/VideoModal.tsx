@@ -1,5 +1,6 @@
 "use client";
 
+import { useEnglish } from "../locale";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { VideoState } from "../types";
@@ -10,6 +11,8 @@ type VideoModalProps = {
 };
 
 export function VideoModal({ video, onClose }: VideoModalProps) {
+  const en = useEnglish();
+  const [attempt, retry] = useState(0);
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -70,8 +73,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
   }
 
   const localVideoSrc = video.kind === "local" ? encodeURI(video.src) : "";
-  const hasLocalError =
-    video.kind === "local" && failedSrc === localVideoSrc;
+  const hasLocalError = video.kind === "local" && failedSrc === localVideoSrc;
 
   return (
     <motion.section
@@ -79,7 +81,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
       className="video-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Reproductor de video"
+      aria-label={en ? "Video player" : "Reproductor de video"}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -93,7 +95,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
         ref={closeButtonRef}
         className="close-video"
         type="button"
-        aria-label="Cerrar video"
+        aria-label={en ? "Close video" : "Cerrar video"}
         onClick={onClose}
       >
         x
@@ -107,13 +109,19 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
         {video.kind === "youtube" ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.src}?${youtubeParams.toString()}`}
-            title="Video de Guilty Gear Strive"
+            key={attempt}
+            title="Guilty Gear Strive"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />
         ) : hasLocalError ? (
           <div className="video-error" role="alert">
-            No se pudo cargar el video local.
+            {en
+              ? "Local video unavailable"
+              : "No se pudo cargar el video local."}
+            <button className="icon-button" onClick={() => setFailedSrc(null)}>
+              {en ? "Retry" : "Reintentar"}
+            </button>
           </div>
         ) : (
           <video
@@ -122,6 +130,20 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
             autoPlay
             onError={() => setFailedSrc(localVideoSrc)}
           />
+        )}
+        {video.kind === "youtube" && (
+          <div className="video-recovery">
+            <button onClick={() => retry((n) => n + 1)}>
+              {en ? "Retry" : "Reintentar"}
+            </button>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={`https://www.youtube.com/watch?v=${video.src}&t=${video.start ?? 0}s`}
+            >
+              {en ? "Watch on YouTube" : "Ver en YouTube"} ↗
+            </a>
+          </div>
         )}
       </motion.div>
     </motion.section>

@@ -1,30 +1,30 @@
 # Guilty Gear Strive Slideshow
 
-Presentacion web interactiva sobre por que **Guilty Gear Strive** es un juego tan especial: su energia visual, musica, personajes, HUD arcade, trailers, clips y momentos memorables.
+Presentación web interactiva sobre por qué **Guilty Gear Strive** es un juego tan especial: su energía visual, música, personajes, HUD arcade, tráilers, clips y momentos memorables.
 
-El proyecto esta pensado para mostrarse en vivo a amigos que no conocen el juego. Por eso prioriza impacto visual, transiciones con assets reales del HUD, videos embebidos, musica de fondo y fichas de personajes faciles de explorar.
+El proyecto está pensado para mostrarse en vivo a amigos que no conocen el juego. Por eso prioriza impacto visual, transiciones con assets reales del HUD, videos embebidos, música de fondo y fichas de personajes fáciles de explorar.
 
-## Que incluye
+## Qué incluye
 
 - Intro con opening de YouTube en pantalla completa dentro de la web.
-- Splash con logo de Guilty Gear Strive para iniciar la presentacion.
-- Transicion arcade con assets `LET'S ROCK`.
+- Splash con logo de Guilty Gear Strive para iniciar la presentación.
+- Transición arcade con assets `LET'S ROCK`.
 - Slides principales:
   - Hero visual de Guilty Gear Strive.
-  - Que es Strive.
-  - Por que jugarlo se siente tan bien.
-  - Roster con 35 personajes jugables.
+  - Qué es Strive.
+  - Por qué se disfruta tanto.
+  - Roster con personajes jugables, búsqueda y filtros.
   - Momentos para mostrar.
   - Cierre personal.
   - Final `TIME UP`.
 - Modal de video compatible con YouTube y videos locales.
 - BGM persistente con playlist de YouTube.
 - La BGM se pausa cuando se abre un video y se reanuda al cerrar.
-- Fichas de personaje con bio en espanol, tema, trailer y video extra.
+- Fichas de personaje con bio en español, tema, tráiler y video extra.
 - Animaciones con estilo arcade HUD, impact frames y hover effects.
 - Responsive para desktop y mobile.
 
-## Tecnologias
+## Tecnologías
 
 - **Next.js 16** con App Router.
 - **React 19**.
@@ -32,7 +32,7 @@ El proyecto esta pensado para mostrarse en vivo a amigos que no conocen el juego
 - **Motion** para transiciones y animaciones.
 - **Tailwind CSS 4 / PostCSS** como parte del stack del proyecto.
 - **CSS custom** para HUD, impact frames, responsive layout y efectos visuales.
-- **YouTube IFrame API** para controlar la BGM, volumen y pausa/reproduccion.
+- **YouTube IFrame API** para controlar la BGM, volumen y pausa/reproducción.
 - **YouTube no-cookie embeds** para videos externos.
 - **Assets locales en `public/`** para HUD, personajes, fondos, videos y logos.
 
@@ -62,13 +62,27 @@ public/
   videos/
 ```
 
+## Uso y verificación
+
+Consulta la [guía técnica en inglés](docs/DEVELOPMENT.md) para configurar el proyecto, probarlo y editar ambas versiones.
+
+- Usa **EN / ES** para cambiar el idioma. Las fichas en inglés incluyen una biografía resumida.
+- Pulsa **F** para pantalla completa y **N** para mostrar notas en la pantalla principal.
+- El icono del proyector abre una segunda ventana con notas y controles. Comparte solo la ventana principal.
+- Desliza sobre el fondo para navegar en móvil. Usa las flechas del teclado en escritorio.
+- Prueba `/?slide=4`, `/?char=sol-badguy` o `/?slide=2&lang=en`.
+
 ## Scripts
 
 ```bash
+npm ci
 npm run dev
 npm run build
 npm run start
 npm run lint
+npm run typecheck
+npx playwright install chromium --only-shell
+npm test
 ```
 
 Servidor local:
@@ -85,9 +99,9 @@ http://localhost:3000
 
 ## Media y creditos
 
-Este es un proyecto fan-made, no oficial, hecho con fines personales/educativos y de presentacion. **Guilty Gear, Guilty Gear Strive, personajes, musica, videos oficiales, HUD y assets visuales pertenecen a Arc System Works y sus respectivos propietarios.**
+Este es un proyecto fan-made, no oficial, hecho con fines personales/educativos y de presentación. **Guilty Gear, Guilty Gear Strive, personajes, música, videos oficiales, HUD y assets visuales pertenecen a Arc System Works y sus respectivos propietarios.**
 
-Los videos de YouTube usados en la presentacion pertenecen a sus respectivos canales/autores. El proyecto solo los referencia mediante embeds.
+Los videos de YouTube usados en la presentación pertenecen a sus respectivos canales/autores. El proyecto solo los referencia mediante embeds.
 
 ### Videos principales
 
@@ -97,13 +111,13 @@ Los videos de YouTube usados en la presentacion pertenecen a sus respectivos can
 - Playlist BGM principal: `PLpOrzUG88lRS7ilTJYV-tieNtR9PxKKIy`
 - BGM final: `hWPi-G14QEY`
 
-### Slide "Que es Strive"
+### Slide "Qué es Strive"
 
 - Video local 2.5D: `/videos/visual-2-5.mp4`
-- Musica con identidad: `uOO9L1rkVQs`, inicia en `669s`
+- Música con identidad: `uOO9L1rkVQs`, inicia en `669s`
 - Accesible, no simple: `gfbche-D_Kk`
 
-### Slide "Por que jugarlo se siente tan bien"
+### Slide "Por qué se disfruta tanto"
 
 - Roman Cancel: `/videos/roman cancel.mp4`
 - Wall Break: `/videos/wall break.mp4`
@@ -132,7 +146,7 @@ Los videos de YouTube usados en la presentacion pertenecen a sus respectivos can
 
 ### Personajes
 
-Las bios, temas, trailers y videos extra de personajes viven en:
+Las bios, temas, tráilers y videos extra de personajes viven en:
 
 - `src/features/characters/data/characters.ts`
 - `docs/CHAR-BIOS.txt`
@@ -164,11 +178,11 @@ Assets destacados:
 
 ## Agradecimientos
 
-- **Arc System Works**, por Guilty Gear Strive, su direccion visual, musica, personajes y HUD.
-- Creadores y canales de YouTube enlazados en la presentacion.
-- Comunidad de Guilty Gear, por guias, clips, tech, memes y pasion por el juego.
-- Amigos que van a ver la presentacion y compartir la experiencia.
+- **Arc System Works**, por Guilty Gear Strive, su dirección visual, música, personajes y HUD.
+- Creadores y canales de YouTube enlazados en la presentación.
+- Comunidad de Guilty Gear, por guías, clips, tech, memes y pasión por el juego.
+- Amigos que van a ver la presentación y compartir la experiencia.
 
 ## Nota legal
 
-Este repositorio no esta afiliado, patrocinado ni aprobado por Arc System Works. Todo material de Guilty Gear Strive se usa como referencia fan-made para una presentacion personal. Si algun propietario de contenido solicita cambios o retiro de material, debe respetarse.
+Este repositorio no está afiliado, patrocinado ni aprobado por Arc System Works. Todo material de Guilty Gear Strive se usa como referencia fan-made para una presentación personal. Si algún propietario de contenido solicita cambios o retiró de material, debe respetarse.

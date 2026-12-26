@@ -7,12 +7,18 @@ type CharacterCardProps = {
     Character,
     "archetype" | "chibiSrc" | "code" | "name" | "short"
   >;
+  autoFocus: boolean;
   onClick: () => void;
 };
 
-export function CharacterCard({ character, onClick }: CharacterCardProps) {
+export function CharacterCard({
+  character,
+  onClick,
+  autoFocus,
+}: CharacterCardProps) {
   return (
     <motion.button
+      autoFocus={autoFocus}
       className="character-card"
       data-code={character.code}
       type="button"

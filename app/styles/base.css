@@ -1,0 +1,58 @@
+:root {
+  --ink: #f6f1df;
+  --muted: #b6ad9a;
+  --void: #080706;
+  --panel: #17120f;
+  --panel-2: #211814;
+  --line: rgba(246, 241, 223, 0.2);
+  --red: #e11922;
+  --gold: #f4b734;
+  --cyan: #57d6ff;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --font-display: var(--font-impact-strive), Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --font-subtitle: "Arsenal", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    linear-gradient(135deg, rgba(225, 25, 34, 0.18), transparent 28%),
+    radial-gradient(circle at 76% 18%, rgba(244, 183, 52, 0.18), transparent 24%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    var(--void);
+  background-size: auto, auto, 64px 64px, 64px 64px, auto;
+  color: var(--ink);
+  font-family: var(--font-subtitle);
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body::before {
+  background-image:
+    linear-gradient(115deg, transparent 0 41%, rgba(246, 241, 223, 0.08) 41.2% 41.7%, transparent 42%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 5px);
+  content: "";
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  position: fixed;
+}
+
+button,
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}

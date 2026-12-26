@@ -99,7 +99,9 @@ export function HeavenOrHellTransition({
         className="horh-flash"
         aria-hidden="true"
         initial={{ opacity: 0 }}
-        animate={{ opacity: reduceMotion ? [0, 0.35, 0] : [0, 0.78, 0, 0.34, 0] }}
+        animate={{
+          opacity: reduceMotion ? [0, 0.35, 0] : [0, 0.78, 0, 0.34, 0],
+        }}
         transition={{
           duration: reduceMotion ? 0.34 : 1.12,
           delay: reduceMotion ? 0.18 : 0.78,

@@ -1,3 +1,4 @@
+import { useEnglish } from "../../slideshow/locale";
 import Image from "next/image";
 import { ActionButton } from "@/shared/components/ActionButton";
 import type { VideoState } from "@/features/slideshow/types";
@@ -15,12 +16,13 @@ export function CharacterDetail({
   onBack,
   onOpenVideo,
 }: CharacterDetailProps) {
+  const en = useEnglish();
   const { referenceVideo, themeVideo, trailerVideo } = character;
 
   return (
     <section className="character-route">
-      <button className="back-link" type="button" onClick={onBack}>
-        &lt;- Volver al roster
+      <button autoFocus className="back-link" type="button" onClick={onBack}>
+        {en ? "← Back to roster" : "← Volver al roster"}
       </button>
       <article className="detail-layout">
         <div className="detail-portrait-shell">
@@ -31,6 +33,7 @@ export function CharacterDetail({
               alt={character.name}
               width={720}
               height={820}
+              sizes="(max-width:900px) 90vw, 40vw"
               loading="eager"
             />
           </div>
@@ -53,7 +56,7 @@ export function CharacterDetail({
                 variant="ghost"
                 onClick={() => onOpenVideo(themeVideo)}
               >
-                ESCUCHAR TEMA
+                {en ? "PLAY THEME" : "ESCUCHAR TEMA"}
               </ActionButton>
             ) : null}
             {trailerVideo ? (
@@ -61,7 +64,7 @@ export function CharacterDetail({
                 className="action-button-impact"
                 onClick={() => onOpenVideo(trailerVideo)}
               >
-                VER TRAILER
+                {en ? "WATCH TRAILER" : "VER TRÁILER"}
               </ActionButton>
             ) : null}
             {referenceVideo ? (
@@ -70,7 +73,7 @@ export function CharacterDetail({
                 variant="ghost"
                 onClick={() => onOpenVideo(referenceVideo)}
               >
-                ALGO MAS
+                {en ? "EXTRA" : "ALGO MÁS"}
               </ActionButton>
             ) : null}
           </div>

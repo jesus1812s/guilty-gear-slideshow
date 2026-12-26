@@ -1,0 +1,217 @@
+.topic-card,
+.character-card,
+.mechanic-card {
+  background: rgba(23, 18, 15, 0.82);
+  border: 1px solid var(--line);
+  min-height: 180px;
+  padding: 18px;
+  position: relative;
+  text-align: left;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.topic-card-button,
+.mechanic-card-button {
+  padding-right: 62px;
+}
+
+.topic-card-button {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.mechanic-card-button {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.impact-card {
+  overflow: hidden;
+}
+
+.impact-card::before,
+.impact-card::after {
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.impact-card::before {
+  background:
+    linear-gradient(105deg, transparent 0 38%, rgba(246, 241, 223, 0.92) 39% 42%, transparent 43%),
+    linear-gradient(115deg, transparent 0 54%, rgba(225, 25, 34, 0.78) 55% 59%, transparent 60%);
+  inset: -28%;
+  mix-blend-mode: screen;
+  transform: translateX(-34%) skewX(-16deg);
+  z-index: 0;
+}
+
+.impact-card::after {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 14px, rgba(244, 183, 52, 0.52) 14px 16px),
+    radial-gradient(circle at 52% 48%, rgba(246, 241, 223, 0.52), transparent 34%);
+  inset: 0;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+.impact-card:hover,
+.impact-card:focus-visible {
+  animation: impact-card-shake 210ms steps(2, end);
+  box-shadow: 12px 12px 0 rgba(225, 25, 34, 0.42), 0 0 32px rgba(244, 183, 52, 0.26);
+}
+
+.impact-card:hover::before,
+.impact-card:focus-visible::before {
+  animation: impact-slash 360ms ease-out;
+}
+
+.impact-card:hover::after,
+.impact-card:focus-visible::after {
+  animation: impact-flash 260ms ease-out;
+}
+
+.impact-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.topic-card:hover,
+.mechanic-card:hover {
+  background: rgba(33, 24, 20, 0.96);
+  border-color: rgba(244, 183, 52, 0.7);
+  transform: translateY(-6px);
+}
+
+.character-card:hover {
+  background: rgba(33, 24, 20, 0.96);
+  border-color: rgba(244, 183, 52, 0.7);
+}
+
+.topic-card strong,
+.character-card strong,
+.mechanic-card strong {
+  display: block;
+  font-size: 1.28rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.topic-card span,
+.character-card span,
+.mechanic-card span {
+  color: var(--muted);
+  display: block;
+  line-height: 1.45;
+  margin-top: 12px;
+}
+
+.topic-play {
+  align-items: center;
+  background: var(--ink);
+  color: var(--void) !important;
+  display: inline-flex !important;
+  font-family: var(--font-display);
+  font-size: 0;
+  font-weight: 900;
+  height: 38px;
+  justify-content: center;
+  margin-top: 0 !important;
+  padding: 0;
+  position: absolute;
+  right: 16px;
+  text-transform: uppercase;
+  top: 14px;
+  transform: skewX(-10deg);
+  width: 44px;
+}
+
+.topic-play::before {
+  border-bottom: 7px solid transparent;
+  border-left: 11px solid var(--void);
+  border-top: 7px solid transparent;
+  content: "";
+  display: block;
+}
+
+.number {
+  color: var(--red) !important;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.character-card {
+  align-items: center;
+  cursor: pointer;
+  display: grid;
+  grid-template-rows: 116px auto auto;
+  justify-items: center;
+  min-height: 228px;
+  overflow: hidden;
+  padding: 20px 14px;
+  text-align: center;
+}
+
+.character-card::after {
+  bottom: -32px;
+  color: rgba(246, 241, 223, 0.08);
+  content: attr(data-code);
+  font-family: var(--font-display);
+  font-size: 8rem;
+  position: absolute;
+  right: 10px;
+}
+
+.character-chibi-frame {
+  align-items: center;
+  display: flex !important;
+  height: 116px;
+  justify-content: center;
+  margin: 0 !important;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.character-chibi {
+  height: 112px;
+  max-width: 142px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+.character-card strong,
+.character-card span {
+  position: relative;
+  z-index: 1;
+}
+
+.character-card .tooltip {
+  background:
+    linear-gradient(90deg, rgba(246, 241, 223, 0.94), rgba(244, 183, 52, 0.9)),
+    var(--ink);
+  bottom: 12px;
+  color: var(--void);
+  font-size: 0.88rem;
+  font-weight: 800;
+  left: 12px;
+  margin-top: 0;
+  opacity: 0;
+  padding: 10px 12px;
+  position: absolute;
+  right: 12px;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 2;
+}
+
+.character-card:hover .tooltip,
+.character-card:focus-visible .tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}

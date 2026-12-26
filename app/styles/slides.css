@@ -1,0 +1,294 @@
+.sr-only {
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.slide {
+  align-items: center;
+  display: grid;
+  gap: 42px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  min-height: calc(100vh - 166px);
+}
+
+.slide.full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.slide.full h2 {
+  font-size: clamp(2.7rem, 6vw, 6.4rem);
+  max-width: none;
+  white-space: nowrap;
+}
+
+.kicker {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.9;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(4.8rem, 13vw, 12rem);
+  max-width: 11ch;
+  text-shadow: 10px 10px 0 rgba(225, 25, 34, 0.9);
+}
+
+h2 {
+  font-size: clamp(3rem, 7vw, 7rem);
+  max-width: 12ch;
+}
+
+p {
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.4vw, 1.22rem);
+  line-height: 1.65;
+  margin: 18px 0 0;
+  max-width: 62ch;
+}
+
+.headline-stack {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-row {
+  margin-top: 28px;
+}
+
+.action-button {
+  background: var(--ink);
+  border: 0;
+  color: var(--void);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 900;
+  min-height: 46px;
+  padding: 0 18px;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+}
+
+.action-button span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+.ghost-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.action-button-impact {
+  overflow: hidden;
+  position: relative;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.action-button-impact::before,
+.action-button-impact::after {
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.action-button-impact::before {
+  background:
+    linear-gradient(105deg, transparent 0 38%, rgba(246, 241, 223, 0.95) 39% 43%, transparent 44%),
+    linear-gradient(115deg, transparent 0 54%, rgba(225, 25, 34, 0.82) 55% 60%, transparent 61%);
+  inset: -65%;
+  mix-blend-mode: screen;
+  transform: translateX(-40%) skewX(-16deg);
+  z-index: 0;
+}
+
+.action-button-impact::after {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 10px, rgba(244, 183, 52, 0.48) 10px 12px),
+    radial-gradient(circle at 52% 48%, rgba(246, 241, 223, 0.5), transparent 38%);
+  inset: 0;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+.action-button-impact:hover,
+.action-button-impact:focus-visible {
+  animation: action-impact-shake 210ms steps(2, end);
+  border-color: rgba(244, 183, 52, 0.82);
+  box-shadow: 8px 8px 0 rgba(225, 25, 34, 0.42), 0 0 26px rgba(244, 183, 52, 0.26);
+}
+
+.action-button-impact:hover::before,
+.action-button-impact:focus-visible::before {
+  animation: impact-slash 360ms ease-out;
+}
+
+.action-button-impact:hover::after,
+.action-button-impact:focus-visible::after {
+  animation: impact-flash 260ms ease-out;
+}
+
+.action-button-impact span {
+  position: relative;
+  z-index: 1;
+}
+
+.media-panel {
+  appearance: none;
+  background: #050403;
+  border: 1px solid var(--line);
+  box-shadow: 18px 20px 0 rgba(225, 25, 34, 0.35), 0 26px 60px var(--shadow);
+  color: inherit;
+  cursor: pointer;
+  min-height: 430px;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  text-align: left;
+  transform: none;
+  width: 100%;
+}
+
+.media-label {
+  align-items: center;
+  display: flex;
+  filter: drop-shadow(8px 8px 0 rgba(225, 25, 34, 0.7)) drop-shadow(0 0 18px rgba(244, 183, 52, 0.34));
+  gap: 10px;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(88%, 680px);
+  z-index: 2;
+}
+
+.media-label-horh {
+  aspect-ratio: 4 / 1;
+  background-image: url("/Strive_HUD/Battle_Demo_tex/TXT_HorHl.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.media-tag {
+  background: var(--gold);
+  color: var(--void);
+  font-family: var(--font-display);
+  font-weight: 900;
+  left: 22px;
+  padding: 8px 12px;
+  position: absolute;
+  text-transform: uppercase;
+  top: 22px;
+  z-index: 3;
+}
+
+.hero-art {
+  background-image: url("/assets/gg/season-3-main-visual.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  inset: 0;
+  position: absolute;
+}
+
+.hero-art::after {
+  background: rgba(246, 241, 223, 0.18);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 180ms ease;
+}
+
+.media-panel:active .hero-art::after {
+  opacity: 1;
+}
+
+.hero-art-overlay {
+  background:
+    linear-gradient(90deg, rgba(5, 4, 3, 0.68), transparent 48%, rgba(5, 4, 3, 0.46)),
+    linear-gradient(0deg, rgba(5, 4, 3, 0.78), transparent 46%, rgba(5, 4, 3, 0.28)),
+    radial-gradient(circle at 70% 30%, rgba(244, 183, 52, 0.18), transparent 32%);
+  inset: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.hero-hud-lines {
+  background:
+    linear-gradient(90deg, transparent, rgba(246, 241, 223, 0.78), transparent),
+    linear-gradient(90deg, transparent, rgba(225, 25, 34, 0.72), transparent);
+  height: 2px;
+  left: 22px;
+  position: absolute;
+  right: 22px;
+  top: 72px;
+  z-index: 2;
+}
+
+.hero-hud-lines::after {
+  background: rgba(246, 241, 223, 0.5);
+  content: "";
+  height: 2px;
+  left: 18%;
+  position: absolute;
+  right: 8%;
+  top: 280px;
+}
+
+.hero-carousel-dots {
+  align-items: center;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  right: 20px;
+  z-index: 3;
+}
+
+.hero-carousel-dots span {
+  background: rgba(246, 241, 223, 0.34);
+  display: block;
+  height: 5px;
+  transform: skewX(-18deg);
+  transition: background 180ms ease, width 180ms ease;
+  width: 18px;
+}
+
+.hero-carousel-dots .is-active {
+  background: var(--gold);
+  width: 42px;
+}
+
+.topic-grid,
+.character-grid,
+.mechanic-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 34px;
+}

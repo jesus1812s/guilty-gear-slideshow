@@ -1,3 +1,4 @@
+import { useEnglish } from "../../locale";
 import { motion } from "motion/react";
 import type { MechanicItem, Slide, VideoState } from "../../types";
 
@@ -19,6 +20,7 @@ function readMechanic(mechanic: MechanicItem) {
 }
 
 export function MechanicsSlide({ slide, onOpenVideo }: MechanicsSlideProps) {
+  const en = useEnglish();
   return (
     <article className="slide full">
       <div>
@@ -32,7 +34,11 @@ export function MechanicsSlide({ slide, onOpenVideo }: MechanicsSlideProps) {
               <>
                 <strong>{name}</strong>
                 <span>{description}</span>
-                {video ? <span className="topic-play">Play</span> : null}
+                {video ? (
+                  <span className="topic-play">
+                    {en ? "Play" : "Reproducir"}
+                  </span>
+                ) : null}
               </>
             );
 
@@ -42,7 +48,7 @@ export function MechanicsSlide({ slide, onOpenVideo }: MechanicsSlideProps) {
                   className="mechanic-card mechanic-card-button impact-card"
                   key={name}
                   type="button"
-                  aria-label={`Reproducir video: ${name}`}
+                  aria-label={`${en ? "Play video" : "Reproducir video"}: ${name}`}
                   onClick={() => onOpenVideo(video)}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 220, damping: 18 }}

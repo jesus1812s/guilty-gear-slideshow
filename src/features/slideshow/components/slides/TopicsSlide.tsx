@@ -1,3 +1,4 @@
+import { useEnglish } from "../../locale";
 import { motion } from "motion/react";
 import type { Slide, TopicItem, VideoState } from "../../types";
 
@@ -19,6 +20,7 @@ function readTopic(topic: TopicItem) {
 }
 
 export function TopicsSlide({ slide, onOpenVideo }: TopicsSlideProps) {
+  const en = useEnglish();
   return (
     <article className="slide full">
       <div>
@@ -33,7 +35,11 @@ export function TopicsSlide({ slide, onOpenVideo }: TopicsSlideProps) {
                 <span className="number">0{index + 1}</span>
                 <strong>{title}</strong>
                 <span>{description}</span>
-                {video ? <span className="topic-play">Play</span> : null}
+                {video ? (
+                  <span className="topic-play">
+                    {en ? "Play" : "Reproducir"}
+                  </span>
+                ) : null}
               </>
             );
 
@@ -43,7 +49,7 @@ export function TopicsSlide({ slide, onOpenVideo }: TopicsSlideProps) {
                   className="topic-card topic-card-button impact-card"
                   key={title}
                   type="button"
-                  aria-label={`Reproducir video: ${title}`}
+                  aria-label={`${en ? "Play video" : "Reproducir video"}: ${title}`}
                   onClick={() => onOpenVideo(video)}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 220, damping: 18 }}

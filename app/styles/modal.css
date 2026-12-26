@@ -1,0 +1,45 @@
+.video-backdrop {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.86);
+  display: grid;
+  inset: 0;
+  padding: 6vw;
+  place-items: center;
+  position: fixed;
+  z-index: 60;
+}
+
+.close-video {
+  position: fixed;
+  right: 5vw;
+  top: 5vw;
+}
+
+.video-frame {
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line);
+  width: min(1080px, 92vw);
+}
+
+.video-frame iframe,
+.video-frame video {
+  border: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.video-error {
+  align-items: center;
+  color: var(--ink);
+  display: grid;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  height: 100%;
+  letter-spacing: 0.04em;
+  padding: 24px;
+  place-items: center;
+  text-align: center;
+  text-transform: uppercase;
+  width: 100%;
+}

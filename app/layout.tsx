@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Arsenal } from "next/font/google";
+import "@fontsource/arsenal/latin-400.css";
+import "@fontsource/arsenal/latin-400-italic.css";
+import "@fontsource/arsenal/latin-700.css";
+import "@fontsource/arsenal/latin-700-italic.css";
 import localFont from "next/font/local";
 import "./globals.css";
-
-const arsenal = Arsenal({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-arsenal",
-});
 
 const impactStrive = localFont({
   src: "../public/fonts/impact-strive.otf",
@@ -30,10 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      className={`${arsenal.variable} ${impactStrive.variable}`}
-    >
+    <html lang="es" className={impactStrive.variable}>
       <body>{children}</body>
     </html>
   );
